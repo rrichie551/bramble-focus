@@ -51,7 +51,8 @@
         {
           "color": "#7A4E2D"
         }
-      ]
+      ],
+      "expo-font"
     ],
     "extra": {
       "revenueCat": {

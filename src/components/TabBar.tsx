@@ -2,7 +2,7 @@ import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
-import { colors, useLayout } from '../theme';
+import { colors, useLayout, fonts } from '../theme';
 import { selectFeedback } from '../services/feedback';
 
 export type Tab = 'focus' | 'basket' | 'shop' | 'journal';
@@ -38,7 +38,7 @@ export function TabBar({ tab, onChange, disabled }: { tab: Tab; onChange: (t: Ta
             onPress={() => { if (disabled && !on) return; selectFeedback(); onChange(t.id); }}
             style={{ flex: 1, alignItems: 'center', gap: 2, minHeight: s(44), justifyContent: 'center', opacity: disabled && !on ? 0.4 : 1 }}>
             <Icon id={t.id} color={c} size={s(24)} />
-            <Text style={{ fontSize: s(11), fontWeight: '800', color: c }}>{t.label}</Text>
+            <Text style={{ fontSize: s(11), fontFamily: fonts.semibold, color: c }}>{t.label}</Text>
           </Pressable>
         );
       })}

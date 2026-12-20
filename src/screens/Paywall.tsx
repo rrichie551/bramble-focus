@@ -3,21 +3,20 @@ import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Constants from 'expo-constants';
 import { Hedgehog } from '../art/Hedgehog';
-import { FindIcon } from '../art/Finds';
 import { FRIENDS, findById } from '../data/catalog';
-import { Body, Button } from '../components/ui';
-import { colors, useLayout } from '../theme';
+import { Body, Button, CheckIcon, CloseIcon, Eyebrow } from '../components/ui';
+import { colors, useLayout, fonts } from '../theme';
 import { FALLBACK_PLANS, isDemoMode, loadPlans, Plan, purchase, restore } from '../services/purchases';
 import { PaywallReason, useApp } from '../state/AppContext';
 
 const legal = (Constants.expoConfig?.extra?.legal ?? {}) as { privacyUrl?: string; termsUrl?: string };
 
 const BULLETS = [
-  'Every friend, nook and scene unlocked right away',
+  'Every friend, nook and scene',
   'Rare and legendary finds on longer sessions',
-  'Custom sessions up to 180 minutes, plus auto-start breaks',
-  'Strict mode for when you really need to stay off your phone',
-  'Your full Journal: every session, streak and stat',
+  'Sessions up to 3 hours, with auto-start breaks',
+  'Strict mode, for real phone-free focus',
+  'Your whole Journal, not just the last 7 days',
 ];
 
 export function headlineFor(reason: PaywallReason, petName: string, goal: number, pendingRare?: string) {
@@ -119,28 +118,29 @@ export function Paywall({ reason }: { reason: PaywallReason }) {
     );
   }
 
-  const heroSize = compact ? s(120) : s(160);
+  const heroSize = compact ? s(104) : s(140);
   return (
     <View style={styles.root} testID="paywall">
       <ScrollView contentContainerStyle={{ alignItems: 'center', paddingTop: insets.top + s(8), paddingBottom: insets.bottom + s(24) }}>
         <View style={{ width: contentWidth, paddingHorizontal: s(20) }}>
           <View style={{ flexDirection: 'row', justifyContent: 'flex-end' }}>
             <Pressable testID="paywall-close" accessibilityRole="button" accessibilityLabel="Close" hitSlop={16} onPress={closePaywall} style={[styles.close, { width: s(36), height: s(36), borderRadius: s(18) }]}>
-              <Text style={{ fontSize: s(18), color: colors.inkSoft, fontWeight: '700' }}>✕</Text>
+              <CloseIcon size={s(16)} />
             </Pressable>
           </View>
           <View style={{ alignItems: 'center' }}>
             <View>
               <Hedgehog coat={coat} pose="happy" findId={reason === 'third' && state.pendingRare ? state.pendingRare : 'golden-acorn'} size={heroSize} />
             </View>
-            <Text style={[styles.title, { fontSize: s(compact ? 22 : 26), marginTop: s(4) }]}>{head.title}</Text>
-            <Body style={{ textAlign: 'center', marginTop: s(6) }}>{head.sub}</Body>
+            <View style={{ marginTop: s(10) }}><Eyebrow color={colors.pro}>Bramble Pro</Eyebrow></View>
+            <Text style={[styles.title, { fontSize: s(compact ? 26 : 30), lineHeight: s(compact ? 31 : 36), marginTop: s(8) }]}>{head.title}</Text>
+            <Body style={{ textAlign: 'center', marginTop: s(8), maxWidth: 420 }}>{head.sub}</Body>
           </View>
-          <View style={{ marginTop: s(16), gap: s(8) }}>
-            {BULLETS.map((b, i) => (
+          <View style={{ marginTop: s(22), gap: s(10), alignSelf: 'center' }}>
+            {BULLETS.map((b) => (
               <View key={b} style={{ flexDirection: 'row', alignItems: 'center', gap: s(10) }}>
-                <FindIcon id={['acorn', 'golden-acorn', 'pinecone', 'feather', 'four-leaf'][i]} size={s(24)} />
-                <Text style={{ flex: 1, fontSize: s(15), color: colors.ink, fontWeight: '600' }}>{b}</Text>
+                <CheckIcon size={s(20)} />
+                <Text style={{ fontSize: s(15), color: colors.ink, fontFamily: fonts.body }}>{b}</Text>
               </View>
             ))}
           </View>
@@ -155,17 +155,17 @@ export function Paywall({ reason }: { reason: PaywallReason }) {
                   accessibilityState={{ selected: on }}
                   accessibilityLabel={`${p.title}, ${p.price}`}
                   onPress={() => setSelected(p.id)}
-                  style={[styles.plan, { borderRadius: s(18), padding: s(14), borderColor: on ? colors.pro : colors.line, backgroundColor: on ? colors.proSoft : colors.paper }]}
+                  style={[styles.plan, { borderRadius: s(18), padding: s(16), borderColor: on ? colors.ink : colors.line, backgroundColor: colors.paper }]}
                 >
-                  <View style={[styles.radio, { width: s(22), height: s(22), borderRadius: s(11), borderColor: on ? colors.pro : colors.muted }]}>
-                    {on ? <View style={{ width: s(12), height: s(12), borderRadius: s(6), backgroundColor: colors.pro }} /> : null}
+                  <View style={[styles.radio, { width: s(22), height: s(22), borderRadius: s(11), borderColor: on ? colors.ink : colors.line }]}>
+                    {on ? <View style={{ width: s(12), height: s(12), borderRadius: s(6), backgroundColor: colors.ink }} /> : null}
                   </View>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ fontSize: s(17), fontWeight: '800', color: colors.ink }}>
+                    <Text style={{ fontSize: s(16.5), fontFamily: fonts.semibold, color: colors.ink }}>
                       {p.title} · {p.price}
                       {p.id === 'annual' ? ' per year' : p.id === 'monthly' ? ' per month' : ' once'}
                     </Text>
-                    <Text style={{ fontSize: s(13), color: colors.inkSoft, marginTop: 2 }}>
+                    <Text style={{ fontSize: s(13), color: colors.inkSoft, marginTop: 3, fontFamily: fonts.body }}>
                       {p.id === 'annual' && p.trialDays ? `${p.trialDays} days free, then ${p.detail}` : p.detail}
                     </Text>
                   </View>
@@ -174,11 +174,11 @@ export function Paywall({ reason }: { reason: PaywallReason }) {
               );
             })}
           </View>
-          <Button testID="paywall-buy" title={ctaFor(plan)} variant="pro" loading={busy === 'buy'} onPress={buy} style={{ marginTop: s(16) }} />
-          {message ? <Text testID="paywall-message" style={{ textAlign: 'center', color: colors.ink, marginTop: s(10), fontWeight: '600' }}>{message}</Text> : null}
-          <Text style={{ fontSize: s(12), color: colors.inkSoft, textAlign: 'center', marginTop: s(10), lineHeight: s(17) }}>{disclosure(plan)}</Text>
+          <Button testID="paywall-buy" title={ctaFor(plan)} variant="primary" loading={busy === 'buy'} onPress={buy} style={{ marginTop: s(16) }} />
+          {message ? <Text testID="paywall-message" style={{ textAlign: 'center', color: colors.ink, marginTop: s(10), fontFamily: fonts.medium }}>{message}</Text> : null}
+          <Text style={{ fontSize: s(12), color: colors.inkSoft, textAlign: 'center', marginTop: s(12), lineHeight: s(17), fontFamily: fonts.body }}>{disclosure(plan)}</Text>
           <Pressable onPress={closePaywall} accessibilityRole="button" style={{ alignSelf: 'center', padding: s(10) }}>
-            <Text style={{ color: colors.brown, fontWeight: '700', fontSize: s(15) }}>{reason === 'onboarding' ? 'Continue with free' : reason === 'third' ? 'Leave it for later' : 'Not now'}</Text>
+            <Text style={{ color: colors.ink, fontFamily: fonts.medium, fontSize: s(15) }}>{reason === 'onboarding' ? 'Continue with free' : reason === 'third' ? 'Leave it for later' : 'Not now'}</Text>
           </Pressable>
           <View style={{ flexDirection: 'row', justifyContent: 'center', gap: s(18), flexWrap: 'wrap' }}>
             <LinkText label={busy === 'restore' ? 'Restoring…' : 'Restore purchases'} onPress={doRestore} />
@@ -195,8 +195,8 @@ export function Paywall({ reason }: { reason: PaywallReason }) {
 function Badge({ text }: { text: string }) {
   const { s } = useLayout();
   return (
-    <View style={{ backgroundColor: colors.pro, borderRadius: s(10), paddingHorizontal: s(8), paddingVertical: s(4) }}>
-      <Text style={{ color: colors.white, fontWeight: '800', fontSize: s(11) }}>{text}</Text>
+    <View style={{ backgroundColor: colors.proSoft, borderRadius: s(8), paddingHorizontal: s(8), paddingVertical: s(4) }}>
+      <Text style={{ color: colors.pro, fontFamily: fonts.semibold, fontSize: s(11) }}>{text}</Text>
     </View>
   );
 }
@@ -205,15 +205,15 @@ function LinkText({ label, onPress }: { label: string; onPress: () => void }) {
   const { s } = useLayout();
   return (
     <Pressable onPress={onPress} accessibilityRole="link" hitSlop={8}>
-      <Text style={{ color: colors.inkSoft, fontSize: s(13), textDecorationLine: 'underline' }}>{label}</Text>
+      <Text style={{ color: colors.inkSoft, fontSize: s(13), fontFamily: fonts.body }}>{label}</Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.cream, alignItems: 'center' },
-  title: { fontWeight: '800', color: colors.ink, textAlign: 'center', letterSpacing: -0.3 },
-  close: { backgroundColor: colors.paper, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.line },
-  plan: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 2 },
-  radio: { borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  title: { fontFamily: fonts.display, color: colors.ink, textAlign: 'center', letterSpacing: -0.6 },
+  close: { backgroundColor: 'rgba(42,33,27,0.05)', alignItems: 'center', justifyContent: 'center' },
+  plan: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1.5 },
+  radio: { borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
 });

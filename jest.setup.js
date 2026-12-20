@@ -17,3 +17,4 @@ jest.mock('expo-notifications', () => ({
 jest.mock('expo-store-review', () => ({ isAvailableAsync: jest.fn(() => Promise.resolve(false)), requestReview: jest.fn() }));
 jest.mock('expo-keep-awake', () => ({ activateKeepAwakeAsync: jest.fn(() => Promise.resolve()), deactivateKeepAwake: jest.fn(() => Promise.resolve()) }));
 jest.mock('react-native-safe-area-context', () => require('react-native-safe-area-context/jest/mock').default);
+jest.mock('expo-font', () => ({ useFonts: () => [true, null], loadAsync: jest.fn(() => Promise.resolve()), isLoaded: () => true }));

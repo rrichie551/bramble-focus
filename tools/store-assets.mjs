@@ -121,6 +121,7 @@ async function captureSet(t) {
   const night = { ...st, equipped: { friend: 'bramble', nook: 'basket', scene: 'lamp' } };
   const shots = [];
   shots[0] = await step(t, 0, st, async (page) => {
+    await click(page, 'add-label');
     await page.type('[data-testid="label-input"]', 'Biology notes');
     await click(page, 'preset-25');
     await click(page, 'start');

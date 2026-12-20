@@ -75,8 +75,8 @@ describe('app flows', () => {
     expect(screen.getByText('30 min')).toBeTruthy();
   });
 
-  it('shows the paywall after the third finished session', async () => {
-    await app({ completedCount: 2 });
+  it('after the third session, shows the paywall only when a rare find is really waiting', async () => {
+    await app({ completedCount: 2, pendingRare: 'sea-glass' });
     await fireEvent.press(screen.getByTestId('start'));
     await advance(25 * MIN);
     await fireEvent.press(screen.getByTestId('reward-done'));
@@ -128,5 +128,29 @@ describe('paywall copy follows store rules', () => {
   it('only promises a rare find when one is really waiting', async () => {
     expect(headlineFor('third', 'Bramble', 60, 'sea-glass').sub).toMatch(/Sea Glass/);
     expect(headlineFor('third', 'Bramble', 60).title).not.toMatch(/found something/);
+  });
+});
+
+describe('gentle paywall timing', () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+    jest.spyOn(Date, 'now').mockImplementation(() => clock);
+  });
+  it('does not interrupt after the third session when nothing rare is waiting', async () => {
+    jest.spyOn(Math, 'random').mockReturnValue(0.99); // a common find, nothing rare spotted
+    await app({ completedCount: 2 });
+    await fireEvent.press(screen.getByTestId('start'));
+    await advance(25 * MIN);
+    await fireEvent.press(screen.getByTestId('reward-done'));
+    await act(async () => { jest.advanceTimersByTime(500); });
+    expect(screen.queryByTestId('paywall')).toBeNull();
+    expect(screen.getByTestId('focus-screen')).toBeTruthy();
+  });
+  it('an intention can be added in one tap and shows while focusing', async () => {
+    await app();
+    await fireEvent.press(screen.getByTestId('add-label'));
+    await fireEvent.changeText(screen.getByTestId('label-input'), 'Essay');
+    await fireEvent.press(screen.getByTestId('start'));
+    expect(screen.getByText('Napping while you work on Essay')).toBeTruthy();
   });
 });

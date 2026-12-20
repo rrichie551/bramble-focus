@@ -3,7 +3,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FindIcon } from '../art/Finds';
 import { Body, Card, FlameIcon, Title } from '../components/ui';
-import { colors, useLayout } from '../theme';
+import { colors, useLayout, fonts } from '../theme';
 import { useApp } from '../state/AppContext';
 import { lastSevenDays, minutesOnDay, streak, totals, visibleHistory } from '../logic/stats';
 import { formatMinutes } from '../logic/timer';
@@ -31,12 +31,12 @@ export function JournalScreen() {
           <Stat label="All time" value={formatMinutes(t.minutes)} />
         </View>
         <Card>
-          <Text style={{ fontWeight: '800', color: colors.ink, fontSize: s(16), marginBottom: s(10) }}>This week</Text>
+          <Text style={{ fontFamily: fonts.semibold, color: colors.ink, fontSize: s(16), marginBottom: s(10) }}>This week</Text>
           <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', height: chartH + s(22) }}>
             {week.map((d) => (
               <View key={d.key} style={{ alignItems: 'center', flex: 1 }}>
                 <View accessibilityLabel={`${d.label}: ${formatMinutes(d.minutes)}`} style={{ width: '56%', height: Math.max(s(4), (d.minutes / max) * chartH), backgroundColor: d.minutes >= state.dailyGoal ? colors.green : colors.brown, borderRadius: s(8), opacity: d.minutes ? 1 : 0.25 }} />
-                <Text style={{ fontSize: s(12), color: colors.inkSoft, marginTop: s(6), fontWeight: '700' }}>{d.label}</Text>
+                <Text style={{ fontSize: s(12), color: colors.inkSoft, marginTop: s(6), fontFamily: fonts.medium }}>{d.label}</Text>
               </View>
             ))}
           </View>
@@ -47,21 +47,21 @@ export function JournalScreen() {
           <Stat label="Longest" value={formatMinutes(t.longest)} />
           <Stat label="Stopped early" value={String(t.gaveUp)} />
         </View>
-        <Text style={{ fontWeight: '800', color: colors.ink, fontSize: s(18), marginTop: s(6) }}>Sessions</Text>
+        <Text style={{ fontFamily: fonts.semibold, color: colors.ink, fontSize: s(18), marginTop: s(6) }}>Sessions</Text>
         {list.length === 0 ? <Body>No sessions yet. Your first focus with {state.petName} will show up here.</Body> : null}
         {list.slice(0, 200).map((h) => (
           <View key={h.id} style={{ flexDirection: 'row', alignItems: 'center', gap: s(12), backgroundColor: colors.paper, borderRadius: s(16), padding: s(12), borderWidth: 1, borderColor: colors.line }}>
             <FindIcon id={h.findId} size={s(36)} />
             <View style={{ flex: 1 }}>
-              <Text style={{ fontWeight: '800', color: colors.ink, fontSize: s(15) }} numberOfLines={1}>{h.label || (h.completed ? 'Focus session' : 'Stopped early')}</Text>
+              <Text style={{ fontFamily: fonts.semibold, color: colors.ink, fontSize: s(15) }} numberOfLines={1}>{h.label || (h.completed ? 'Focus session' : 'Stopped early')}</Text>
               <Text style={{ color: colors.inkSoft, fontSize: s(13) }}>{new Date(h.endedAt).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' })} · {findById(h.findId)?.name}</Text>
             </View>
-            <Text style={{ fontWeight: '800', color: h.completed ? colors.green : colors.muted, fontSize: s(15) }}>{formatMinutes(h.minutes)}</Text>
+            <Text style={{ fontFamily: fonts.semibold, color: h.completed ? colors.green : colors.muted, fontSize: s(15) }}>{formatMinutes(h.minutes)}</Text>
           </View>
         ))}
         {hidden > 0 && !isPro ? (
           <Pressable onPress={() => openPaywall('journal')} accessibilityRole="button" style={{ backgroundColor: colors.proSoft, borderRadius: s(16), padding: s(14) }}>
-            <Text style={{ color: colors.pro, fontWeight: '800', fontSize: s(15) }}>{hidden} older sessions are saved. Pro shows your whole history.</Text>
+            <Text style={{ color: colors.pro, fontFamily: fonts.semibold, fontSize: s(15) }}>{hidden} older sessions are saved. Pro shows your whole history.</Text>
           </Pressable>
         ) : null}
       </View>
@@ -73,10 +73,10 @@ function Stat({ label, value, icon }: { label: string; value: string; icon?: Rea
   const { s } = useLayout();
   return (
     <View style={{ flex: 1, backgroundColor: colors.paper, borderRadius: s(18), padding: s(12), borderWidth: 1, borderColor: colors.line }}>
-      <Text style={{ color: colors.inkSoft, fontSize: s(12), fontWeight: '700' }} numberOfLines={1}>{label}</Text>
+      <Text style={{ color: colors.inkSoft, fontSize: s(12), fontFamily: fonts.medium }} numberOfLines={1}>{label}</Text>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: s(4) }}>
         {icon}
-        <Text style={{ color: colors.ink, fontSize: s(18), fontWeight: '800' }} numberOfLines={1} adjustsFontSizeToFit>{value}</Text>
+        <Text style={{ color: colors.ink, fontSize: s(18), fontFamily: fonts.semibold }} numberOfLines={1} adjustsFontSizeToFit>{value}</Text>
       </View>
     </View>
   );

@@ -1,30 +1,40 @@
 import { useWindowDimensions } from 'react-native';
 
 export const colors = {
-  cream: '#F6EAD7',
-  paper: '#FFF9F0',
-  card: 'rgba(255, 249, 240, 0.94)',
-  ink: '#3B2A1E',
-  inkSoft: '#6E5A4A',
-  muted: '#9A8775',
-  line: '#E6D6C0',
-  brown: '#7A4E2D',
-  brownDark: '#5C3920',
-  green: '#5F8A45',
-  coral: '#E2725B',
-  gold: '#E8B53E',
-  goldSoft: '#FCEFC9',
-  pro: '#6B4FA0',
-  proSoft: '#EEE7FA',
+  cream: '#F7F1E8',
+  paper: '#FDFAF5',
+  card: 'rgba(253, 250, 245, 0.96)',
+  ink: '#2A211B',
+  inkSoft: '#6F6359',
+  muted: '#A3968A',
+  line: '#ECE2D5',
+  hairline: 'rgba(42, 33, 27, 0.08)',
+  brown: '#2A211B',
+  brownDark: '#2A211B',
+  green: '#5E7D5A',
+  coral: '#D9765F',
+  gold: '#C9A45C',
+  goldSoft: '#F5ECD9',
+  pro: '#34503F',
+  proSoft: '#E8EEE6',
   white: '#FFFFFF',
-  danger: '#B4483A',
+  danger: '#A8493B',
+};
+
+/** Fraunces for display (headlines, the clock), Inter for everything else. */
+export const fonts = {
+  display: 'Fraunces_500Medium',
+  displayItalic: 'Fraunces_400Regular_Italic',
+  body: 'Inter_400Regular',
+  medium: 'Inter_500Medium',
+  semibold: 'Inter_600SemiBold',
 };
 
 export const rarityColor = {
-  common: '#9A8775',
-  uncommon: '#5F8A45',
-  rare: '#3D7FB8',
-  legendary: '#C98A12',
+  common: '#A3968A',
+  uncommon: '#5E7D5A',
+  rare: '#4A7896',
+  legendary: '#B08A3E',
 } as const;
 
 export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));

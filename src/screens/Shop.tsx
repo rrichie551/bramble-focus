@@ -7,7 +7,7 @@ import { SceneArt } from '../art/Scene';
 import { FRIENDS, NOOKS, SCENES } from '../data/catalog';
 import { AcornIcon, Body, Button, ProBadge, Title } from '../components/ui';
 import { Sheet } from '../components/Sheet';
-import { colors, useLayout } from '../theme';
+import { colors, useLayout, fonts } from '../theme';
 import { useApp } from '../state/AppContext';
 import { canUse, ShopKind } from '../state/model';
 import { successFeedback } from '../services/feedback';
@@ -55,14 +55,14 @@ export function ShopScreen() {
           <Title>Shop</Title>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.paper, borderRadius: s(16), paddingHorizontal: s(12), paddingVertical: s(6), borderWidth: 1, borderColor: colors.line }}>
             <AcornIcon size={s(18)} />
-            <Text style={{ fontWeight: '800', color: colors.ink, fontSize: s(16) }}>{state.acorns}</Text>
+            <Text style={{ fontFamily: fonts.semibold, color: colors.ink, fontSize: s(16) }}>{state.acorns}</Text>
           </View>
         </View>
         <Body>Earn 1 acorn for every minute you focus.</Body>
         <View accessibilityRole="tablist" style={{ flexDirection: 'row', backgroundColor: colors.paper, borderRadius: s(16), padding: s(4), marginTop: s(14), borderWidth: 1, borderColor: colors.line }}>
           {TABS.map((t) => (
             <Pressable key={t.id} testID={`shop-tab-${t.id}`} accessibilityRole="tab" accessibilityState={{ selected: tab === t.id }} onPress={() => setTab(t.id)} style={{ flex: 1, paddingVertical: s(10), borderRadius: s(12), backgroundColor: tab === t.id ? colors.brown : 'transparent', alignItems: 'center' }}>
-              <Text style={{ fontWeight: '800', color: tab === t.id ? colors.white : colors.inkSoft, fontSize: s(15) }}>{t.label}</Text>
+              <Text style={{ fontFamily: fonts.semibold, color: tab === t.id ? colors.white : colors.inkSoft, fontSize: s(15) }}>{t.label}</Text>
             </Pressable>
           ))}
         </View>
@@ -74,11 +74,11 @@ export function ShopScreen() {
               <Pressable key={it.id} testID={`shop-item-${it.id}`} accessibilityRole="button" accessibilityLabel={`${it.name}${on ? ', in use' : usable ? ', owned' : it.pro ? ', Pro' : `, ${it.price} acorns`}`} onPress={() => onItem(it)}
                 style={{ width: tile, borderRadius: s(20), backgroundColor: colors.paper, borderWidth: 2, borderColor: on ? colors.brown : colors.line, padding: s(10), alignItems: 'center', gap: s(6) }}>
                 <View style={{ height: tile * 0.78, justifyContent: 'center' }}>{preview(it, tile * 0.72)}</View>
-                <Text numberOfLines={1} style={{ fontWeight: '800', color: colors.ink, fontSize: s(15) }}>{it.name}</Text>
-                {on ? <Text style={{ color: colors.green, fontWeight: '800', fontSize: s(13) }}>In use</Text>
-                  : usable ? <Text style={{ color: colors.inkSoft, fontWeight: '700', fontSize: s(13) }}>Tap to use</Text>
+                <Text numberOfLines={1} style={{ fontFamily: fonts.semibold, color: colors.ink, fontSize: s(15) }}>{it.name}</Text>
+                {on ? <Text style={{ color: colors.green, fontFamily: fonts.semibold, fontSize: s(13) }}>In use</Text>
+                  : usable ? <Text style={{ color: colors.inkSoft, fontFamily: fonts.medium, fontSize: s(13) }}>Tap to use</Text>
                   : it.pro ? <ProBadge small />
-                  : <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}><AcornIcon size={s(14)} /><Text style={{ fontWeight: '800', color: state.acorns >= it.price ? colors.brown : colors.muted, fontSize: s(13) }}>{it.price}</Text></View>}
+                  : <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}><AcornIcon size={s(14)} /><Text style={{ fontFamily: fonts.semibold, color: state.acorns >= it.price ? colors.brown : colors.muted, fontSize: s(13) }}>{it.price}</Text></View>}
               </Pressable>
             );
           })}
@@ -88,7 +88,7 @@ export function ShopScreen() {
         {confirm ? (
           <View style={{ alignItems: 'center', gap: s(10) }}>
             {preview(confirm, s(140))}
-            <Text style={{ fontSize: s(22), fontWeight: '800', color: colors.ink }}>{confirm.name}</Text>
+            <Text style={{ fontSize: s(22), fontFamily: fonts.display, color: colors.ink }}>{confirm.name}</Text>
             {state.acorns >= confirm.price ? (
               <>
                 <Body style={{ textAlign: 'center' }}>Trade {confirm.price} acorns for {confirm.name}? You have {state.acorns}.</Body>

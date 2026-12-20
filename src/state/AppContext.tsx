@@ -194,7 +194,7 @@ export function AppProvider({ children, initial, initialPro = false }: { childre
     setOutcome(null);
     const s = stateRef.current;
     if (!o || o.kind !== 'completed') return;
-    if (!proRef.current && s.completedCount >= 3 && !s.paywallSeenAfterThird) {
+    if (!proRef.current && s.completedCount >= 3 && !s.paywallSeenAfterThird && s.pendingRare) {
       rawDispatch({ type: 'markPaywallAfterThird' });
       setTimeout(() => setPaywall('third'), 350);
     } else if (s.settings.autoBreak && proRef.current && !s.active) {

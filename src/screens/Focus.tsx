@@ -2,12 +2,12 @@ import React, { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Character } from '../components/Character';
 import { SceneArt } from '../art/Scene';
-import { AcornIcon, Button, Chip, FlameIcon } from '../components/ui';
+import { AcornIcon, Button, FlameIcon, GearIcon, Segmented } from '../components/ui';
 import { Sheet } from '../components/Sheet';
 import { FOCUS_PRESETS, FREE_MAX_MINUTES, FRIENDS, NOOKS, PRO_MAX_MINUTES, PRO_PRESETS, SCENES } from '../data/catalog';
 import { formatClock, formatMinutes, progress, remainingMs } from '../logic/timer';
 import { minutesOnDay, streak } from '../logic/stats';
-import { colors, useLayout } from '../theme';
+import { colors, useLayout, fonts } from '../theme';
 import { useApp } from '../state/AppContext';
 
 export function FocusScreen({ onOpenSettings }: { onOpenSettings: () => void }) {
@@ -19,6 +19,7 @@ export function FocusScreen({ onOpenSettings }: { onOpenSettings: () => void }) 
   const [label, setLabel] = useState('');
   const [confirmQuit, setConfirmQuit] = useState(false);
   const [custom, setCustom] = useState(false);
+  const [showLabel, setShowLabel] = useState(false);
 
   const scene = SCENES.find((x) => x.id === state.equipped.scene) ?? SCENES[0];
   const coat = (FRIENDS.find((f) => f.id === state.equipped.friend) ?? FRIENDS[0]).coat;
@@ -38,7 +39,7 @@ export function FocusScreen({ onOpenSettings }: { onOpenSettings: () => void }) 
   const charTotal = charSize + charSize * 1.05 * 0.2025;
   const charTop = deskY + charSize * 0.1 - charTotal;
 
-  const presets = isPro ? [...FOCUS_PRESETS, ...PRO_PRESETS] : FOCUS_PRESETS;
+  const presets = isPro ? [...FOCUS_PRESETS, PRO_PRESETS[0]] : FOCUS_PRESETS;
   const pose = active ? (active.kind === 'focus' ? 'curled' : 'awake') : 'awake';
   const textOnScene = scene.dark ? colors.white : colors.ink;
 
@@ -62,7 +63,7 @@ export function FocusScreen({ onOpenSettings }: { onOpenSettings: () => void }) 
           <Pill><FlameIcon size={s(18)} /><Text style={[styles.pillText, { fontSize: s(15) }]}>{days}</Text></Pill>
         </View>
         <Pressable testID="open-settings" accessibilityRole="button" accessibilityLabel="Settings" onPress={onOpenSettings} hitSlop={10} style={[styles.pill, { width: s(40), height: s(40), justifyContent: 'center' }]}>
-          <Text style={{ fontSize: s(18), color: colors.ink }}>⚙︎</Text>
+          <GearIcon size={s(20)} color={colors.ink} />
         </Pressable>
       </View>
 
@@ -71,7 +72,7 @@ export function FocusScreen({ onOpenSettings }: { onOpenSettings: () => void }) 
         <View style={[styles.goalTrack, { width: Math.min(contentWidth - s(80), 280), height: s(8), borderRadius: s(4) }]}>
           <View style={{ width: `${goalPct * 100}%`, height: '100%', backgroundColor: colors.green, borderRadius: s(4) }} />
         </View>
-        <Text style={{ color: textOnScene, fontSize: s(12), marginTop: s(4), fontWeight: '700', opacity: 0.85 }}>
+        <Text style={{ color: textOnScene, fontSize: s(12), marginTop: s(4), fontFamily: fonts.medium, opacity: 0.85 }}>
           {formatMinutes(today)} of {formatMinutes(state.dailyGoal)} today
         </Text>
       </View>
@@ -86,47 +87,60 @@ export function FocusScreen({ onOpenSettings }: { onOpenSettings: () => void }) 
         <View style={[styles.panel, { width: Math.min(contentWidth - s(28), 520), borderRadius: s(26), padding: s(compact ? 14 : 18), gap: s(compact ? 10 : 12) }]}>
           {active ? (
             <>
-              <Text testID="clock" accessibilityRole="timer" style={[styles.clock, { fontSize: s(compact ? 52 : 60) }]}>{formatClock(remainingMs(active, now))}</Text>
-              <View style={[styles.bar, { height: s(8), borderRadius: s(4) }]}>
-                <View style={{ width: `${progress(active, now) * 100}%`, height: '100%', borderRadius: s(4), backgroundColor: active.kind === 'focus' ? colors.brown : colors.green }} />
+              <Text testID="clock" accessibilityRole="timer" style={[styles.clock, { fontSize: s(compact ? 58 : 68), lineHeight: s(compact ? 66 : 78) }]}>{formatClock(remainingMs(active, now))}</Text>
+              <View style={[styles.bar, { height: 3, borderRadius: 2 }]}>
+                <View style={{ width: `${progress(active, now) * 100}%`, height: '100%', borderRadius: 2, backgroundColor: active.kind === 'focus' ? colors.brown : colors.green }} />
               </View>
               <Text style={[styles.status, { fontSize: s(15) }]} numberOfLines={2}>{status}</Text>
-              <Button testID="give-up" title={active.kind === 'focus' ? 'Give up' : 'Skip break'} variant="secondary" small onPress={() => (active.kind === 'focus' ? setConfirmQuit(true) : giveUp())} />
+              <Button testID="give-up" title={active.kind === 'focus' ? 'End early' : 'Skip break'} variant="ghost" small onPress={() => (active.kind === 'focus' ? setConfirmQuit(true) : giveUp())} />
             </>
           ) : (
             <>
               <Text style={[styles.status, { fontSize: s(15) }]}>{status}</Text>
-              <View style={styles.chips}>
-                {presets.map((m) => (
-                  <Chip key={m} testID={`preset-${m}`} label={`${m}m`} selected={!custom && minutes === m} onPress={() => { setCustom(false); setMinutes(m); }} />
-                ))}
-                <Chip testID="preset-custom" label="Custom" locked={!isPro} selected={custom} onPress={() => (isPro ? setCustom(true) : openPaywall('timer'))} />
-              </View>
+              <Segmented
+                testIDPrefix="preset"
+                value={custom ? null : minutes}
+                onChange={(m) => { setCustom(false); setMinutes(m); }}
+                options={presets.map((m) => ({ value: m, label: `${m}` }))}
+              />
               {custom && isPro ? (
                 <View style={styles.stepper}>
                   <Button small variant="secondary" title="−5" onPress={() => setMinutes((m) => Math.max(5, m - 5))} />
-                  <Text style={[styles.clockSmall, { fontSize: s(26) }]}>{minutes} min</Text>
+                  <Text style={[styles.clockSmall, { fontSize: s(24) }]}>{minutes} min</Text>
                   <Button small variant="secondary" title="+5" onPress={() => setMinutes((m) => Math.min(PRO_MAX_MINUTES, m + 5))} />
                 </View>
               ) : null}
-              <TextInput
-                testID="label-input"
-                value={label}
-                onChangeText={setLabel}
-                placeholder="What are you focusing on? (optional)"
-                placeholderTextColor={colors.muted}
-                maxLength={40}
-                style={[styles.input, { fontSize: s(15), minHeight: s(44), borderRadius: s(14), paddingHorizontal: s(14) }]}
-                returnKeyType="done"
-              />
-              <Button testID="start" title={`Focus for ${formatMinutes(Math.min(minutes, isPro ? PRO_MAX_MINUTES : FREE_MAX_MINUTES))}`} onPress={() => startFocus(Math.min(minutes, isPro ? PRO_MAX_MINUTES : FREE_MAX_MINUTES), label)} />
+              {showLabel ? (
+                <TextInput
+                  testID="label-input"
+                  autoFocus
+                  value={label}
+                  onChangeText={setLabel}
+                  placeholder="What are you working on?"
+                  placeholderTextColor={colors.muted}
+                  maxLength={40}
+                  style={[styles.input, { fontSize: s(15), minHeight: s(46), borderRadius: s(14), paddingHorizontal: s(14) }]}
+                  returnKeyType="done"
+                />
+              ) : null}
+              <View style={styles.links}>
+                {!showLabel ? (
+                  <Pressable testID="add-label" accessibilityRole="button" hitSlop={8} onPress={() => setShowLabel(true)}>
+                    <Text style={[styles.link, { fontSize: s(14) }]}>Add an intention</Text>
+                  </Pressable>
+                ) : <View />}
+                <Pressable testID="preset-custom" accessibilityRole="button" accessibilityLabel={isPro ? 'Custom length' : 'Custom length, Pro'} hitSlop={8} onPress={() => (isPro ? setCustom(true) : openPaywall('timer'))}>
+                  <Text style={[styles.link, { fontSize: s(14) }]}>{isPro ? 'Custom length' : 'Longer sessions'}</Text>
+                </Pressable>
+              </View>
+              <Button testID="start" title={`Start ${formatMinutes(Math.min(minutes, isPro ? PRO_MAX_MINUTES : FREE_MAX_MINUTES))}`} onPress={() => startFocus(Math.min(minutes, isPro ? PRO_MAX_MINUTES : FREE_MAX_MINUTES), label)} />
             </>
           )}
         </View>
       </View>
 
       <Sheet visible={confirmQuit} onClose={() => setConfirmQuit(false)}>
-        <Text style={{ fontSize: s(22), fontWeight: '800', color: colors.ink, textAlign: 'center' }}>Wake {state.petName} up early?</Text>
+        <Text style={{ fontSize: s(22), fontFamily: fonts.display, color: colors.ink, textAlign: 'center' }}>Wake {state.petName} up early?</Text>
         <Text style={{ fontSize: s(15), color: colors.inkSoft, textAlign: 'center', marginTop: s(8) }}>If you stop now, he comes back with a burr instead of a find, and no acorns.</Text>
         <View style={{ gap: s(10), marginTop: s(16) }}>
           <Button testID="keep-going" title="Keep focusing" onPress={() => setConfirmQuit(false)} />
@@ -145,16 +159,18 @@ function Pill({ children, testID }: { children: React.ReactNode; testID?: string
 const styles = StyleSheet.create({
   root: { flex: 1, overflow: 'hidden' },
   topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  pill: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(255,249,240,0.92)', borderRadius: 20, borderWidth: 1, borderColor: colors.line },
-  pillText: { fontWeight: '800', color: colors.ink },
+  pill: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(253,250,245,0.88)', borderRadius: 20 },
+  pillText: { fontFamily: fonts.semibold, color: colors.ink },
   goalTrack: { backgroundColor: 'rgba(122,78,45,0.18)', overflow: 'hidden' },
   panelWrap: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center' },
-  panel: { backgroundColor: colors.card, borderWidth: 1, borderColor: colors.line },
-  clock: { fontWeight: '800', color: colors.ink, textAlign: 'center', fontVariant: ['tabular-nums'], letterSpacing: 1 },
-  clockSmall: { fontWeight: '800', color: colors.ink, textAlign: 'center', minWidth: 110 },
+  panel: { backgroundColor: colors.card, shadowColor: '#2A211B', shadowOpacity: 0.08, shadowRadius: 24, shadowOffset: { width: 0, height: 8 }, elevation: 3 },
+  clock: { fontFamily: fonts.display, color: colors.ink, textAlign: 'center', fontVariant: ['tabular-nums'], letterSpacing: -1 },
+  clockSmall: { fontFamily: fonts.display, color: colors.ink, textAlign: 'center', minWidth: 110 },
+  links: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 4 },
+  link: { fontFamily: fonts.medium, color: colors.inkSoft, textDecorationLine: 'underline', textDecorationColor: colors.line },
   bar: { backgroundColor: colors.line, overflow: 'hidden' },
-  status: { color: colors.inkSoft, textAlign: 'center', fontWeight: '600' },
+  status: { color: colors.inkSoft, textAlign: 'center', fontFamily: fonts.body },
   chips: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 },
   stepper: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12 },
-  input: { backgroundColor: colors.white, borderWidth: 1, borderColor: colors.line, color: colors.ink },
+  input: { backgroundColor: colors.white, borderWidth: 1, borderColor: colors.line, color: colors.ink, fontFamily: fonts.body },
 });

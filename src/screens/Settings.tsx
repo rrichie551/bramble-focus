@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Constants from 'expo-constants';
 import { Body, Button, ProBadge, Title } from '../components/ui';
 import { Sheet } from '../components/Sheet';
-import { colors, useLayout } from '../theme';
+import { colors, useLayout, fonts } from '../theme';
 import { useApp } from '../state/AppContext';
 import { Settings as SettingsT } from '../state/model';
 import { restore } from '../services/purchases';
@@ -35,17 +35,17 @@ export function SettingsScreen({ onClose }: { onClose: () => void }) {
           </View>
 
           <Pressable testID="settings-pro" onPress={() => openPaywall('settings')} accessibilityRole="button" style={{ backgroundColor: isPro ? colors.goldSoft : colors.proSoft, borderRadius: s(20), padding: s(16) }}>
-            <Text style={{ fontWeight: '800', fontSize: s(18), color: isPro ? colors.brownDark : colors.pro }}>{isPro ? "You're a Pro forager" : 'Bramble Pro'}</Text>
+            <Text style={{ fontFamily: fonts.semibold, fontSize: s(18), color: isPro ? colors.brownDark : colors.pro }}>{isPro ? "You're a Pro forager" : 'Bramble Pro'}</Text>
             <Text style={{ color: isPro ? colors.brownDark : colors.pro, fontSize: s(14), marginTop: 2 }}>{isPro ? 'Thank you for supporting Bramble.' : 'Every friend, nook and scene, rare finds, longer sessions and your full Journal.'}</Text>
           </Pressable>
 
           <Section title="Your hedgehog">
-            <Text style={{ color: colors.inkSoft, fontSize: s(13), fontWeight: '700' }}>Name</Text>
+            <Text style={{ color: colors.inkSoft, fontSize: s(13), fontFamily: fonts.medium }}>Name</Text>
             <TextInput testID="pet-name" value={name} onChangeText={setName} onBlur={() => dispatch({ type: 'rename', petName: name })} maxLength={20} style={{ backgroundColor: colors.white, borderRadius: s(12), borderWidth: 1, borderColor: colors.line, padding: s(12), fontSize: s(16), color: colors.ink, marginTop: 4 }} />
-            <Text style={{ color: colors.inkSoft, fontSize: s(13), fontWeight: '700', marginTop: s(12) }}>Daily focus goal</Text>
+            <Text style={{ color: colors.inkSoft, fontSize: s(13), fontFamily: fonts.medium, marginTop: s(12) }}>Daily focus goal</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: s(12), marginTop: 4 }}>
               <Button small variant="secondary" title="−15" onPress={() => dispatch({ type: 'setDailyGoal', minutes: state.dailyGoal - 15 })} />
-              <Text testID="goal-value" style={{ fontWeight: '800', fontSize: s(20), color: colors.ink, minWidth: s(90), textAlign: 'center' }}>{state.dailyGoal} min</Text>
+              <Text testID="goal-value" style={{ fontFamily: fonts.semibold, fontSize: s(20), color: colors.ink, minWidth: s(90), textAlign: 'center' }}>{state.dailyGoal} min</Text>
               <Button small variant="secondary" title="+15" onPress={() => dispatch({ type: 'setDailyGoal', minutes: state.dailyGoal + 15 })} />
             </View>
           </Section>
@@ -76,7 +76,7 @@ export function SettingsScreen({ onClose }: { onClose: () => void }) {
         </View>
       </ScrollView>
       <Sheet visible={confirmReset} onClose={() => setConfirmReset(false)}>
-        <Text style={{ fontSize: s(22), fontWeight: '800', color: colors.ink, textAlign: 'center' }}>Erase everything?</Text>
+        <Text style={{ fontSize: s(22), fontFamily: fonts.display, color: colors.ink, textAlign: 'center' }}>Erase everything?</Text>
         <Body style={{ textAlign: 'center', marginTop: s(8) }}>This deletes your finds, acorns, items and history on this device. It can't be undone. Pro purchases are kept by the store and can be restored.</Body>
         <View style={{ gap: s(10), marginTop: s(16) }}>
           <Button title="Keep my data" onPress={() => setConfirmReset(false)} />
@@ -91,7 +91,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   const { s } = useLayout();
   return (
     <View style={{ backgroundColor: colors.paper, borderRadius: s(20), padding: s(16), borderWidth: 1, borderColor: colors.line, gap: s(8) }}>
-      <Text style={{ fontWeight: '800', fontSize: s(16), color: colors.ink }}>{title}</Text>
+      <Text style={{ fontFamily: fonts.semibold, fontSize: s(16), color: colors.ink }}>{title}</Text>
       {children}
     </View>
   );
@@ -103,7 +103,7 @@ function Row({ label, value, onChange, pro, hint }: { label: string; value: bool
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: s(10), minHeight: s(44) }}>
       <View style={{ flex: 1 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-          <Text style={{ fontSize: s(15), color: colors.ink, fontWeight: '600' }}>{label}</Text>
+          <Text style={{ fontSize: s(15), color: colors.ink, fontFamily: fonts.medium }}>{label}</Text>
           {pro ? <ProBadge small /> : null}
         </View>
         {hint ? <Text style={{ fontSize: s(12), color: colors.inkSoft }}>{hint}</Text> : null}
@@ -117,7 +117,7 @@ function LinkRow({ label, onPress }: { label: string; onPress: () => void }) {
   const { s } = useLayout();
   return (
     <Pressable onPress={onPress} accessibilityRole="link" style={{ minHeight: s(40), justifyContent: 'center' }}>
-      <Text style={{ fontSize: s(15), color: colors.brown, fontWeight: '700' }}>{label} ›</Text>
+      <Text style={{ fontSize: s(15), color: colors.brown, fontFamily: fonts.medium }}>{label} ›</Text>
     </Pressable>
   );
 }

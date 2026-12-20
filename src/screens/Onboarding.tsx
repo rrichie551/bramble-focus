@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Hedgehog, Pose } from '../art/Hedgehog';
 import { FRIENDS } from '../data/catalog';
 import { Body, Button, Chip } from '../components/ui';
-import { colors, useLayout } from '../theme';
+import { colors, useLayout, fonts } from '../theme';
 import { useApp } from '../state/AppContext';
 
 const PAGES: { title: string; body: string; pose: Pose; find?: string }[] = [
@@ -38,16 +38,16 @@ export function Onboarding() {
           {!last ? (
             <>
               <Hedgehog coat={coat} pose={PAGES[page].pose} findId={PAGES[page].find} size={hero} />
-              <Text accessibilityRole="header" style={{ fontSize: s(30), fontWeight: '800', color: colors.ink, textAlign: 'center' }}>{PAGES[page].title}</Text>
+              <Text accessibilityRole="header" style={{ fontSize: s(30), fontFamily: fonts.display, color: colors.ink, textAlign: 'center' }}>{PAGES[page].title}</Text>
               <Body style={{ textAlign: 'center', fontSize: s(17), lineHeight: s(24) }}>{PAGES[page].body}</Body>
             </>
           ) : (
             <>
               <Hedgehog coat={coat} pose="happy" size={hero * 0.8} />
-              <Text accessibilityRole="header" style={{ fontSize: s(26), fontWeight: '800', color: colors.ink, textAlign: 'center' }}>What should we call him?</Text>
+              <Text accessibilityRole="header" style={{ fontSize: s(26), fontFamily: fonts.display, color: colors.ink, textAlign: 'center' }}>What should we call him?</Text>
               <TextInput testID="onboarding-name" value={name} onChangeText={setName} maxLength={20} placeholder="Bramble" placeholderTextColor={colors.muted}
-                style={{ alignSelf: 'stretch', backgroundColor: colors.white, borderRadius: s(16), borderWidth: 1.5, borderColor: colors.line, padding: s(14), fontSize: s(18), color: colors.ink, textAlign: 'center', fontWeight: '700' }} />
-              <Text style={{ fontSize: s(18), fontWeight: '800', color: colors.ink, marginTop: s(6) }}>How long do you want to focus each day?</Text>
+                style={{ alignSelf: 'stretch', backgroundColor: colors.white, borderRadius: s(16), borderWidth: 1.5, borderColor: colors.line, padding: s(14), fontSize: s(18), color: colors.ink, textAlign: 'center', fontFamily: fonts.medium }} />
+              <Text style={{ fontSize: s(18), fontFamily: fonts.semibold, color: colors.ink, marginTop: s(6) }}>How long do you want to focus each day?</Text>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: s(8), justifyContent: 'center' }}>
                 {GOALS.map((g) => <Chip key={g} testID={`goal-${g}`} label={g < 60 ? `${g} min` : `${g / 60}${g % 60 ? '.5' : ''} h`} selected={goal === g} onPress={() => setGoal(g)} />)}
               </View>

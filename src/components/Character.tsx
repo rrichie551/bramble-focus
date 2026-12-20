@@ -4,7 +4,8 @@ import { Hedgehog, Pose } from '../art/Hedgehog';
 import { NookArt } from '../art/Nook';
 import { Coat, Nook } from '../data/catalog';
 import { tapFeedback } from '../services/feedback';
-import { colors } from '../theme';
+import { colors, fonts } from '../theme';
+import { HeartIcon } from './ui';
 
 /** Bramble in his nook. Breathes while asleep, hops in when a session starts, bounces when tapped. */
 export function Character({ coat, nook, pose, size, onTap }: { coat: Coat; nook: Nook; pose: Pose; size: number; onTap?: () => void }) {
@@ -58,12 +59,13 @@ export function Character({ coat, nook, pose, size, onTap }: { coat: Coat; nook:
         </Animated.View>
         {pose === 'curled' ? <Zzz size={size} /> : null}
         {hearts > 0 ? (
-          <Animated.Text
+          <Animated.View
             key={hearts}
-            style={{ position: 'absolute', top: size * 0.05, right: size * 0.18, fontSize: size * 0.14, color: colors.coral, opacity: heartAnim.interpolate({ inputRange: [0, 0.2, 1], outputRange: [0, 1, 0] }), transform: [{ translateY: heartAnim.interpolate({ inputRange: [0, 1], outputRange: [0, -size * 0.3] }) }] }}
+            pointerEvents="none"
+            style={{ position: 'absolute', top: size * 0.05, right: size * 0.18, opacity: heartAnim.interpolate({ inputRange: [0, 0.2, 1], outputRange: [0, 1, 0] }), transform: [{ translateY: heartAnim.interpolate({ inputRange: [0, 1], outputRange: [0, -size * 0.3] }) }] }}
           >
-            ♥
-          </Animated.Text>
+            <HeartIcon size={size * 0.14} />
+          </Animated.View>
         ) : null}
       </Pressable>
       <NookArt nook={nook} width={nookW} />
@@ -80,8 +82,8 @@ function Zzz({ size }: { size: number }) {
   }, [v]);
   return (
     <Animated.View pointerEvents="none" style={{ position: 'absolute', top: size * 0.02, right: size * 0.06, opacity: v.interpolate({ inputRange: [0, 0.2, 0.8, 1], outputRange: [0, 1, 1, 0] }), transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [0, -size * 0.18] }) }] }}>
-      <Text style={{ fontSize: size * 0.12, fontWeight: '800', color: colors.inkSoft }}>z</Text>
-      <Text style={{ fontSize: size * 0.09, fontWeight: '800', color: colors.inkSoft, marginLeft: size * 0.06, marginTop: -size * 0.04 }}>z</Text>
+      <Text style={{ fontSize: size * 0.13, fontFamily: fonts.displayItalic, color: colors.inkSoft }}>z</Text>
+      <Text style={{ fontSize: size * 0.095, fontFamily: fonts.displayItalic, color: colors.inkSoft, marginLeft: size * 0.06, marginTop: -size * 0.04 }}>z</Text>
     </Animated.View>
   );
 }
