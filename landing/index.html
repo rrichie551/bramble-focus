@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bramble: Cozy Pomodoro Focus Timer with a Sleepy Hedgehog</title>
+<meta name="description" content="A cute pomodoro study timer for iPhone and Android. Bramble the hedgehog naps while you focus and wakes up with a treasure when you finish. Free.">
+<!-- After launch: <meta name="apple-itunes-app" content="app-id=YOUR_APP_ID"> -->
+<meta property="og:title" content="Bramble: a sleepy hedgehog who helps you focus">
+<meta property="og:description" content="A cozy pomodoro timer. Bramble naps while you focus and wakes up with a treasure.">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="favicon.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Bramble: Cozy Focus Timer", "operatingSystem": "iOS, Android", "applicationCategory": "ProductivityApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Bramble free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The full focus timer with 15 to 60 minute presets, Bramble plus two friends you can earn with acorns, three scenes, all common and uncommon finds and a 7-day journal are free. Bramble Pro is optional."}}, {"@type": "Question", "name": "What is the pomodoro technique?", "acceptedAnswer": {"@type": "Answer", "text": "It's a way of working in short focused blocks (classically 25 minutes) followed by a short break. Bramble lets you pick the length that works for you."}}, {"@type": "Question", "name": "What happens if I stop a session early?", "acceptedAnswer": {"@type": "Answer", "text": "Bramble wakes up with a burr stuck on him instead of a find. You keep everything else; it's a gentle nudge to try again."}}, {"@type": "Question", "name": "Do I need an account? What data do you collect?", "acceptedAnswer": {"@type": "Answer", "text": "No account and no sign-up. Your focus history, finds and acorns stay on your device. Purchases are handled by Apple or Google, with RevenueCat managing your Pro status. See the privacy policy."}}, {"@type": "Question", "name": "Can I share Pro with my family?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bramble Pro supports Family Sharing on the App Store. On Google Play it depends on what Google supports for your account and purchase type."}}, {"@type": "Question", "name": "Does it work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The timer, finds and journal all work without internet. You only need a connection to buy or restore Pro."}}]}]</script>
+<style>
+:root{--cream:#F6EAD7;--paper:#FFF9F0;--ink:#3B2A1E;--soft:#6E5A4A;--brown:#7A4E2D;--line:#E6D6C0;--pro:#6B4FA0}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}header b{font-size:22px}header a{color:var(--brown);font-weight:700;text-decoration:none}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:30px 0 50px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;letter-spacing:-1px;margin:0 0 16px}.lead{font-size:19px;color:var(--soft)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 10px}.btn{background:var(--ink);color:#fff;border-radius:14px;padding:14px 20px;font-weight:700;text-decoration:none;display:inline-block}.btn.alt{background:var(--paper);color:var(--ink);border:1.5px solid var(--line)}
+.small{font-size:14px;color:var(--soft)}
+.hog svg{width:100%;height:auto;animation:breathe 3s ease-in-out infinite;transform-origin:50% 90%}@keyframes breathe{50%{transform:scaleY(1.03)}}
+section{padding:40px 0}h2{font-size:32px;letter-spacing:-.5px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px}.card h3{margin:0 0 6px;font-size:18px}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px 16px 58px;margin:10px 0;position:relative}.steps li:before{content:counter(s);position:absolute;left:18px;top:14px;width:28px;height:28px;border-radius:14px;background:var(--brown);color:#fff;display:grid;place-items:center;font-weight:800}
+.pro{background:#EEE7FA;border-radius:24px;padding:28px}.pro h2{color:var(--pro)}
+details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:10px 0}summary{font-weight:700;cursor:pointer}
+footer{padding:40px 0;color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin-top:30px}footer a{color:var(--brown)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hog{max-width:320px;margin:0 auto;order:-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><b>Bramble</b><a href="#faq">FAQ</a></header>
+<div class="hero">
+  <div>
+    <h1>A sleepy hedgehog who helps you focus</h1>
+    <p class="lead">Start a session and Bramble curls up on your desk. Stay focused, and he wakes up with a little treasure stuck to his spines. A cozy pomodoro timer for studying, work and everything in between.</p>
+    <div class="btns">
+      <a class="btn" href="APP_STORE_URL">Download on the App Store</a>
+      <a class="btn alt" href="PLAY_STORE_URL">Get it on Google Play</a>
+    </div>
+    <p class="small">Free to use. No account needed.</p>
+  </div>
+  <div class="hog" aria-label="Bramble the hedgehog"><svg width="100%" height="100%" viewBox="0 0 200 200" aria-label="Hedgehog"><ellipse cx="100" cy="182" rx="66" ry="9" fill="#000" opacity="0.08"></ellipse><polygon points="58.3,143.0 34.2,143.7 51.9,127.4 28.6,121.6 50.0,110.6 29.0,98.8 52.7,94.0 35.7,76.9 59.7,78.7 47.9,57.7 70.6,65.8 65.0,42.4 84.6,56.4 85.4,32.3 100.6,51.1 107.9,28.1 117.4,50.2 130.6,30.1 133.8,54.0 152.0,38.1 148.7,62.0 170.4,51.6 160.8,73.7 184.5,69.6 169.3,88.3 193.3,90.7 173.6,104.6 196.0,113.4 173.3,121.4 192.5,135.9 168.5,137.6 183.1,156.7 159.5,151.9" fill="#5C3920"></polygon><polygon points="60.1,133.0 38.3,130.6 56.3,118.2 36.0,110.1 56.7,103.0 39.3,89.7 61.2,88.4 48.0,71.0 69.4,75.6 61.5,55.2 80.8,65.5 78.6,43.7 94.5,58.8 98.2,37.3 109.4,56.1 118.9,36.3 124.6,57.4 139.0,41.0 138.8,62.8 157.1,50.9 151.1,71.9 171.9,65.3 160.4,83.9 182.3,83.1 166.2,98.0 187.5,103.1 168.0,113.1 187.1,123.8 165.6,128.1 181.1,143.6 159.3,142.0 170.1,161.0 149.5,153.6" fill="#7A4E2D"></polygon><circle cx="112" cy="112" r="62" fill="#7A4E2D"></circle><path d="M112 60 q14 -2 26 8 M144 82 q10 10 12 22 M100 70 q-8 4 -14 12" stroke="#5C3920" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.45"></path><ellipse cx="104" cy="136" rx="58" ry="44" fill="#C99A6E"></ellipse><ellipse cx="92" cy="146" rx="36" ry="30" fill="#F3D9BC" opacity="0.75"></ellipse><ellipse cx="74" cy="176" rx="14" ry="7" fill="#5C3920" opacity="0.55"></ellipse><ellipse cx="124" cy="178" rx="14" ry="7" fill="#5C3920" opacity="0.55"></ellipse><ellipse cx="80" cy="112" rx="40" ry="34" fill="#F3D9BC"></ellipse><ellipse cx="50" cy="120" rx="20" ry="14" fill="#F3D9BC"></ellipse><circle cx="33" cy="117" r="6.5" fill="#2B1D14"></circle><circle cx="31" cy="115" r="1.8" fill="#fff" opacity="0.8"></circle><circle cx="96" cy="80" r="10" fill="#C99A6E"></circle><circle cx="96" cy="81" r="5" fill="#F2A08C" opacity="0.7"></circle><g><circle cx="67" cy="104" r="6" fill="#2B1D14"></circle><circle cx="69" cy="102" r="2" fill="#fff"></circle></g><path d="M46 131 q6 5 12 0" stroke="#2B1D14" stroke-width="2.6" stroke-linecap="round" fill="none"></path><ellipse cx="76" cy="122" rx="9" ry="5.5" fill="#F2A08C" opacity="0.6"></ellipse><ellipse cx="64" cy="152" rx="10" ry="7" fill="#C99A6E"></ellipse></svg></div>
+</div>
+<section>
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Pick a time.</b> 15 to 60 minutes (up to 180 with Pro).</li>
+    <li><b>Bramble naps.</b> He curls into a ball on his cushion while you study or work.</li>
+    <li><b>He finds something.</b> When the timer ends he uncurls with a berry, an acorn, a feather, or something rarer.</li>
+    <li><b>Fill your basket.</b> Every find goes into your Forage Basket. Leave early and he comes back with a burr instead.</li>
+  </ol>
+</section>
+<section>
+  <h2>Small things that make focus feel nice</h2>
+  <div class="grid">
+    <div class="card"><h3>Forest finds to collect</h3>Common, uncommon, rare and legendary finds. Longer sessions have better odds.</div>
+    <div class="card"><h3>Acorns and a little shop</h3>Earn 1 acorn per focused minute, plus streak bonuses. Spend them on hedgehog friends, cozy nooks and scenes.</div>
+    <div class="card"><h3>Tap to say hi</h3>Tap Bramble and he bounces and sends a heart.</div>
+    <div class="card"><h3>A gentle journal</h3>Daily goal, streaks and a weekly chart, so you can see your effort add up.</div>
+    <div class="card"><h3>Private by design</h3>No account, no sign-up, no ads. Your focus history stays on your device.</div>
+    <div class="card"><h3>iPhone, iPad and Android</h3>With a session-end notification so you can put your phone face down.</div>
+  </div>
+</section>
+<section class="pro">
+  <h2>Give Bramble the whole forest</h2>
+  <p>Bramble Pro unlocks every friend, nook and scene, rare and legendary finds, custom sessions up to 180 minutes, auto-start breaks, strict mode and your full journal history. Family Sharing included. Choose a yearly plan with a 3-day free trial, a monthly plan, or pay once for lifetime.</p>
+  <p class="small">Prices vary by country and are shown in the app before you buy.</p>
+</section>
+<section id="faq">
+  <h2>Questions</h2>
+  <details><summary>Is Bramble free?</summary><p>Yes. The full focus timer with 15 to 60 minute presets, Bramble plus two friends you can earn with acorns, three scenes, all common and uncommon finds and a 7-day journal are free. Bramble Pro is optional.</p></details><details><summary>What is the pomodoro technique?</summary><p>It&#x27;s a way of working in short focused blocks (classically 25 minutes) followed by a short break. Bramble lets you pick the length that works for you.</p></details><details><summary>What happens if I stop a session early?</summary><p>Bramble wakes up with a burr stuck on him instead of a find. You keep everything else; it&#x27;s a gentle nudge to try again.</p></details><details><summary>Do I need an account? What data do you collect?</summary><p>No account and no sign-up. Your focus history, finds and acorns stay on your device. Purchases are handled by Apple or Google, with RevenueCat managing your Pro status. See the privacy policy.</p></details><details><summary>Can I share Pro with my family?</summary><p>Yes. Bramble Pro supports Family Sharing on the App Store. On Google Play it depends on what Google supports for your account and purchase type.</p></details><details><summary>Does it work offline?</summary><p>Yes. The timer, finds and journal all work without internet. You only need a connection to buy or restore Pro.</p></details>
+</section>
+<footer>Bramble: Cozy Focus Timer · <a href="privacy.html">Privacy policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a> · <a href="mailto:SUPPORT_EMAIL">Contact</a></footer>
+</div>
+</body>
+</html>

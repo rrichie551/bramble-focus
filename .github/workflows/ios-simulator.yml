@@ -1,0 +1,49 @@
+name: iOS simulator
+# Builds the app for the iOS simulator and runs the Maestro smoke flow on iPhone SE, a Pro Max and an iPad.
+# macOS runners use 10x minutes on private repos, so this runs on main and by hand only.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx expo prebuild --platform ios
+      - name: Build for simulator
+        run: |
+          cd ios
+          xcodebuild -workspace *.xcworkspace -scheme Bramble -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO | tail -n 50
+      - name: Install Maestro
+        run: |
+          curl -Ls "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> $GITHUB_PATH
+      - name: Run on iPhone SE, iPhone Pro Max and iPad
+        run: |
+          APP=$(find ios/build/Build/Products -name "*.app" -maxdepth 3 | head -n 1)
+          xcrun simctl list devicetypes
+          for DEV in "iPhone SE (3rd generation)" "iPhone 16 Pro Max" "iPad Air 11-inch (M2)"; do
+            UDID=$(xcrun simctl create "test-$DEV" "$DEV" 2>/dev/null || true)
+            if [ -z "$UDID" ]; then echo "::warning::$DEV not available on this runner"; continue; fi
+            xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b
+            xcrun simctl install "$UDID" "$APP"
+            OUT="maestro-$(echo $DEV | tr ' ()' '---')"
+            maestro --device "$UDID" test .maestro/smoke.yaml --test-output-dir="$OUT" || FAILED=1
+            xcrun simctl shutdown "$UDID"
+          done
+          exit ${FAILED:-0}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-simulator
+          path: |
+            maestro-*
+            ~/.maestro/tests

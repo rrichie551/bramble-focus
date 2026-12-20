@@ -1,0 +1,75 @@
+# Walks the main flows on a real iOS simulator / Android emulator and saves screenshots.
+appId: com.brambleapp.focus
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: allow
+- extendedWaitUntil:
+    visible: "Meet Bramble"
+    timeout: 30000
+- takeScreenshot: 01-onboarding
+- tapOn:
+    id: "onboarding-next"
+- tapOn:
+    id: "onboarding-next"
+- takeScreenshot: 02-treasures
+- tapOn:
+    id: "onboarding-next"
+- tapOn:
+    id: "goal-90"
+- takeScreenshot: 03-name-goal
+- tapOn:
+    id: "onboarding-next"
+- assertVisible:
+    id: "paywall"
+- takeScreenshot: 04-paywall
+- tapOn:
+    id: "paywall-close"
+- assertVisible:
+    id: "focus-screen"
+- takeScreenshot: 05-focus
+- tapOn:
+- tapOn:
+    id: "hedgehog"
+- tapOn:
+    id: "preset-15"
+- tapOn:
+    id: "start"
+- assertVisible:
+    id: "clock"
+- takeScreenshot: 06-focusing
+- tapOn:
+    id: "give-up"
+- tapOn:
+    id: "confirm-give-up"
+- assertVisible: ".*came back with a burr.*"
+- takeScreenshot: 07-gave-up
+- tapOn:
+    id: "reward-done"
+- tapOn:
+    id: "tab-basket"
+- assertVisible:
+    id: "basket-screen"
+- takeScreenshot: 08-basket
+- tapOn:
+    id: "tab-shop"
+- assertVisible:
+    id: "shop-screen"
+- takeScreenshot: 09-shop
+- tapOn:
+    id: "tab-journal"
+- assertVisible:
+    id: "journal-screen"
+- takeScreenshot: 10-journal
+- tapOn:
+    id: "tab-focus"
+- tapOn:
+    id: "open-settings"
+- assertVisible:
+    id: "settings-screen"
+- takeScreenshot: 11-settings
+- tapOn:
+    id: "settings-close"
+- assertVisible:
+    id: "focus-screen"

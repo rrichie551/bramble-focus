@@ -1,0 +1,32 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Unit and UI tests
+        run: npx jest --ci
+      - name: Web build
+        run: npx expo export --platform web
+      - name: Screen test on 11 phone and tablet sizes
+        run: |
+          npm i --no-save puppeteer@24
+          (cd dist && python3 -m http.server 8099 --bind 127.0.0.1 &) && sleep 2
+          node tools/screen-test.mjs http://127.0.0.1:8099 screen-test-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screen-test-output
+          path: screen-test-output

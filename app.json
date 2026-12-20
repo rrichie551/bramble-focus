@@ -1,25 +1,69 @@
 {
   "expo": {
-    "name": "pondo",
-    "slug": "pondo",
+    "name": "Bramble",
+    "slug": "bramble-focus",
+    "scheme": "bramble",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "backgroundColor": "#F6EAD7",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F6EAD7"
+    },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.brambleapp.focus",
+      "buildNumber": "1",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "UIRequiresFullScreen": true
+      }
     },
     "android": {
+      "package": "com.brambleapp.focus",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#F6EAD7",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
+      "permissions": [
+        "com.android.vending.BILLING",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.VIBRATE"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "color": "#7A4E2D"
+        }
+      ]
+    ],
+    "extra": {
+      "revenueCat": {
+        "iosApiKey": "",
+        "androidApiKey": "",
+        "entitlement": "pro"
+      },
+      "legal": {
+        "privacyUrl": "https://YOUR-DOMAIN/privacy",
+        "termsUrl": "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+        "supportEmail": "support@YOUR-DOMAIN"
+      }
     }
   }
 }
