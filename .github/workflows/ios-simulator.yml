@@ -16,12 +16,15 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx expo prebuild --platform ios
+      - run: npx expo prebuild --platform ios --no-install
+      - name: Install pods (refreshes the CocoaPods spec repo first)
+        run: cd ios && pod install --repo-update
       - name: Build for simulator
         run: |
           cd ios
           xcodebuild -workspace *.xcworkspace -scheme Bramble -configuration Release -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO | tail -n 50
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { tail -n 80 build.log; exit 1; }
+          tail -n 5 build.log
       - name: Install Maestro
         run: |
           curl -Ls "https://get.maestro.mobile.dev" | bash
