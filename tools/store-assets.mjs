@@ -30,8 +30,8 @@ const CAPTIONS = [
   'Earn acorns, decorate his nook',
   'Watch your focus streak grow',
 ];
-const BG = ['#F3DFC3', '#2E2B45', '#F6E3C6', '#E9EFD9', '#F7E1D4', '#E4ECF3'];
-const INK = ['#3B2A1E', '#FFF4DC', '#3B2A1E', '#3B2A1E', '#3B2A1E', '#3B2A1E'];
+const BG = ['#F3E7D6', '#26233A', '#F3E7D6', '#E7ECDF', '#F4E6DC', '#E6EBEF'];
+const INK = ['#2A211B', '#F7EEDC', '#2A211B', '#2A211B', '#2A211B', '#2A211B'];
 
 const TARGETS = [
   { name: 'ios-6.9in', w: 440, h: 956, dpr: 3 }, // 1320 x 2868
@@ -64,6 +64,10 @@ function seed(now) {
   };
 }
 
+const fontFace = (() => {
+  const f = (pkg, file) => fs.readFileSync(path.join('node_modules/@expo-google-fonts', pkg, file)).toString('base64');
+  return `<style>@font-face{font-family:Fraunces;src:url(data:font/ttf;base64,${f('fraunces', '500Medium/Fraunces_500Medium.ttf')})}@font-face{font-family:Inter;src:url(data:font/ttf;base64,${f('inter', '500Medium/Inter_500Medium.ttf')})}</style>`;
+})();
 const browser = await puppeteer.launch({ ...launchOpts, headless: true, protocolTimeout: 120000 });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -166,8 +170,8 @@ async function compose(t, shots) {
     const img = fs.readFileSync(shots[i]).toString('base64');
     const cap = Math.round(W * 0.075);
     const frameW = Math.round(W * 0.8);
-    const html = `<!doctype html><html><body style="margin:0;width:${W}px;height:${H}px;background:${BG[i]};font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;overflow:hidden;display:flex;flex-direction:column;align-items:center">
-      <div style="margin-top:${Math.round(H * 0.06)}px;width:${Math.round(W * 0.84)}px;text-align:center;color:${INK[i]};font-weight:800;font-size:${cap}px;line-height:1.12;letter-spacing:-0.5px">${CAPTIONS[i]}</div>
+    const html = `<!doctype html><html><head>${fontFace}</head><body style="margin:0;width:${W}px;height:${H}px;background:${BG[i]};font-family:Fraunces,serif;overflow:hidden;display:flex;flex-direction:column;align-items:center">
+      <div style="margin-top:${Math.round(H * 0.06)}px;width:${Math.round(W * 0.84)}px;text-align:center;color:${INK[i]};font-weight:500;font-size:${cap}px;line-height:1.12;letter-spacing:-1px">${CAPTIONS[i]}</div>
       <div style="margin-top:${Math.round(H * 0.045)}px;width:${frameW}px;border-radius:${Math.round(W * 0.07)}px;overflow:hidden;box-shadow:0 ${Math.round(W * 0.02)}px ${Math.round(W * 0.06)}px rgba(60,35,15,.28);border:${Math.round(W * 0.012)}px solid #fff">
         <img src="data:image/png;base64,${img}" style="display:block;width:100%"/>
       </div></body></html>`;
@@ -192,7 +196,7 @@ async function grabSvg(pose) {
 async function render(html, w, h, file, transparent = false) {
   const page = await browser.newPage();
   await page.setViewport({ width: w, height: h, deviceScaleFactor: 1 });
-  await page.setContent(`<!doctype html><html><body style="margin:0;width:${w}px;height:${h}px;${transparent ? 'background:transparent' : ''}">${html}</body></html>`, { waitUntil: 'load' });
+  await page.setContent(`<!doctype html><html><head>${fontFace}</head><body style="margin:0;width:${w}px;height:${h}px;${transparent ? 'background:transparent' : ''}">${html}</body></html>`, { waitUntil: 'load' });
   await page.screenshot({ path: file, omitBackground: transparent });
   await page.close();
 }
@@ -211,8 +215,8 @@ if (!only || only === 'icons') {
   await render(`<div style="position:relative;width:48px;height:48px;${iconBg}">${box(awake, 48, 0.95)}</div>`, 48, 48, path.join(assets, 'favicon.png'));
   fs.mkdirSync(out, { recursive: true });
   await render(`<div style="position:relative;width:512px;height:512px;${iconBg}">${box(awake, 512, 0.86, 15)}</div>`, 512, 512, path.join(out, 'play-icon-512.png'));
-  await render(`<div style="position:relative;width:1024px;height:500px;background:linear-gradient(120deg,#F6E3C6,#EDCFA6);font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;overflow:hidden">
-      <div style="position:absolute;left:60px;top:120px;width:560px;color:#3B2A1E"><div style="font-size:84px;font-weight:800;letter-spacing:-1px">Bramble</div><div style="font-size:40px;font-weight:700;margin-top:10px;color:#6E5A4A">A cozy hedgehog focus timer</div></div>
+  await render(`<div style="position:relative;width:1024px;height:500px;background:linear-gradient(120deg,#F6E3C6,#EDCFA6);overflow:hidden">
+      <div style="position:absolute;left:64px;top:130px;width:560px;color:#2A211B"><div style="font-family:Fraunces,serif;font-size:92px;letter-spacing:-2px">Bramble</div><div style="font-family:Inter,sans-serif;font-size:36px;margin-top:8px;color:#6F6359">A cozy hedgehog focus timer</div></div>
       <div style="position:absolute;right:40px;top:30px;width:440px;height:440px">${happy}</div></div>`, 1024, 500, path.join(out, 'play-feature-graphic.png'));
   fs.writeFileSync(path.join(out, 'hedgehog.svg'), awake.replace('width="100%"', 'width="400"').replace('height="100%"', 'height="400"'));
   console.log('icons done');
