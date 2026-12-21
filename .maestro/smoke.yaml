@@ -7,15 +7,30 @@ appId: com.brambleapp.focus
       all: allow
 - extendedWaitUntil:
     visible: "Meet Bramble"
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: 01-onboarding
 - tapOn:
     id: "onboarding-next"
+- extendedWaitUntil:
+    visible: "Focus together"
+    timeout: 15000
 - tapOn:
     id: "onboarding-next"
+- extendedWaitUntil:
+    visible: "He brings back treasures"
+    timeout: 15000
 - takeScreenshot: 02-treasures
 - tapOn:
     id: "onboarding-next"
+- extendedWaitUntil:
+    visible: "What should we call him?"
+    timeout: 15000
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "goal-90"
+    direction: DOWN
+    timeout: 10000
 - tapOn:
     id: "goal-90"
 - takeScreenshot: 03-name-goal
