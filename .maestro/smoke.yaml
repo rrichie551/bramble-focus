@@ -25,7 +25,6 @@ appId: com.brambleapp.focus
 - extendedWaitUntil:
     visible: "What should we call him?"
     timeout: 15000
-- hideKeyboard
 - scrollUntilVisible:
     element:
       id: "goal-90"
