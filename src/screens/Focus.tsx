@@ -10,6 +10,9 @@ import { minutesOnDay, streak } from '../logic/stats';
 import { colors, useLayout, fonts } from '../theme';
 import { useApp } from '../state/AppContext';
 
+/** iOS can't present a new modal while another is still closing, so wait for the confirm sheet to go first. */
+const MODAL_HANDOFF_MS = 450;
+
 export function FocusScreen({ onOpenSettings }: { onOpenSettings: () => void }) {
   const { state, now, isPro, startFocus, giveUp, openPaywall } = useApp();
   const { s, width, contentWidth, compact, isTablet } = useLayout();
@@ -144,7 +147,7 @@ export function FocusScreen({ onOpenSettings }: { onOpenSettings: () => void }) 
         <Text style={{ fontSize: s(15), color: colors.inkSoft, textAlign: 'center', marginTop: s(8) }}>If you stop now, he comes back with a burr instead of a find, and no acorns.</Text>
         <View style={{ gap: s(10), marginTop: s(16) }}>
           <Button testID="keep-going" title="Keep focusing" onPress={() => setConfirmQuit(false)} />
-          <Button testID="confirm-give-up" title="Stop the session" variant="secondary" onPress={() => { setConfirmQuit(false); giveUp(); }} />
+          <Button testID="confirm-give-up" title="Stop the session" variant="secondary" onPress={() => { setConfirmQuit(false); setTimeout(giveUp, MODAL_HANDOFF_MS); }} />
         </View>
       </Sheet>
     </View>

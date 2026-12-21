@@ -60,6 +60,7 @@ describe('app flows', () => {
     expect(screen.getByTestId('clock')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('give-up'));
     await fireEvent.press(screen.getByTestId('confirm-give-up'));
+    await act(async () => { jest.advanceTimersByTime(500); });
     expect(screen.getByText(/came back with a burr/)).toBeTruthy();
   });
 

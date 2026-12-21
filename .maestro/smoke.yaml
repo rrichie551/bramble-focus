@@ -56,7 +56,9 @@ appId: com.brambleapp.focus
     id: "give-up"
 - tapOn:
     id: "confirm-give-up"
-- assertVisible: ".*came back with a burr.*"
+- extendedWaitUntil:
+    visible: ".*came back with a burr.*"
+    timeout: 10000
 - takeScreenshot: 07-gave-up
 - tapOn:
     id: "reward-done"
