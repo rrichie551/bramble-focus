@@ -18,3 +18,4 @@ jest.mock('expo-store-review', () => ({ isAvailableAsync: jest.fn(() => Promise.
 jest.mock('expo-keep-awake', () => ({ activateKeepAwakeAsync: jest.fn(() => Promise.resolve()), deactivateKeepAwake: jest.fn(() => Promise.resolve()) }));
 jest.mock('react-native-safe-area-context', () => require('react-native-safe-area-context/jest/mock').default);
 jest.mock('expo-font', () => ({ useFonts: () => [true, null], loadAsync: jest.fn(() => Promise.resolve()), isLoaded: () => true }));
+jest.mock('expo-screen-orientation', () => ({ lockAsync: jest.fn(() => Promise.resolve()), OrientationLock: { PORTRAIT_UP: 3 } }));
