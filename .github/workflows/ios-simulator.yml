@@ -34,6 +34,8 @@ jobs:
           curl -Ls "https://get.maestro.mobile.dev" | bash
           echo "$HOME/.maestro/bin" >> $GITHUB_PATH
       - name: Run on iPhone SE, iPhone Pro Max and iPad
+        env:
+          MAESTRO_DRIVER_STARTUP_TIMEOUT: 240000
         run: |
           APP=$(find ios/build/Build/Products -name "*.app" -maxdepth 3 | head -n 1)
           xcrun simctl list devicetypes
