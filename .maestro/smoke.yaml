@@ -30,7 +30,6 @@ appId: com.brambleapp.focus
     id: "focus-screen"
 - takeScreenshot: 05-focus
 - tapOn:
-- tapOn:
     id: "hedgehog"
 - tapOn:
     id: "preset-15"
